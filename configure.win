@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cp src/Makevars.win.in src/Makevars.win
+sh tools/objects.sh >> src/Makevars.win

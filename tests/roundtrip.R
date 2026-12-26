@@ -27,8 +27,9 @@ stopifnot(fails(write_sas7bdat(d, path, key = "invalid")),
           fails(write_sas7bdat(data.frame(a = 1, A = 2), path)), !file.exists(path))
 if (Sys.getenv("CRYPTO", "1") == "1") {
   for (name in c("sample_aes.sas7bdat", "sample_aes2.sas7bdat")) {
-    stopifnot(fails(read_sas7bdat(name)), fails(read_sas7bdat(name, key = "wrong")))
-    x <- read_sas7bdat(name, key = "Example key 42")
+    path <- file.path("fixtures", name)
+    stopifnot(fails(read_sas7bdat(path)), fails(read_sas7bdat(path, key = "wrong")))
+    x <- read_sas7bdat(path, key = "Example key 42")
     n <- if (name == "sample_aes.sas7bdat") 3L else 1100L
     stopifnot(nrow(x) == n, all(x$id == seq_len(n)), all(x$code == "sample"))
   }

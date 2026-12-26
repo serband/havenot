@@ -2,12 +2,15 @@
 
 The bundled C subset derives from [ReadStat](https://github.com/WizardMac/ReadStat)
 revision `392c1530729049f557c24e6d7873ca511b0981f3`. Keep the original
-[MIT licence](LICENSE) with the code. Only the SAS7BDAT build dependencies
+[MIT licence](../../inst/ReadStat-LICENSE) with the code. Only the SAS7BDAT build dependencies
 are included. OpenSSL is linked separately when `CRYPTO=1`.
 
 ## Local changes present before havenot
 
-The unpublished supplied-key reader adds `src/sas/readstat_sas7bdat_crypto.c`
+Paths below refer to the upstream source tree. Its `src/` directory lives in
+`src/readstat/` here.
+
+The supplied-key reader adds `src/sas/readstat_sas7bdat_crypto.c`
 and updates `src/readstat.h`, `src/readstat_error.c`, `src/sas/readstat_sas.c`,
 `src/sas/readstat_sas.h` and `src/sas/readstat_sas7bdat_read.c`.
 The pinned upstream revision alone does not contain these changes.

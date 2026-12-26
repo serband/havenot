@@ -14,3 +14,7 @@ AGENTS.md
 /dist/
 *.Rcheck/
 docs/implementation-plan.md
+/src/Makevars
+/src/Makevars.win
+/src/*.dll
+/havenot_*.tar.gz

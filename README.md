@@ -23,10 +23,16 @@ In havenot, it goes in `key=`.
 
 ## Python
 
-After the first PyPI release, install with `python -m pip install "havenot[pandas]"`
-or `python -m pip install "havenot[polars]"`. For a local build use
-`python -m pip install ".[all]"` from the repository root. A local build needs
-a C compiler, CMake and OpenSSL 3 development files.
+Install from [PyPI](https://pypi.org/project/havenot/) with Python 3.10 or later.
+
+```sh
+python -m pip install "havenot[pandas]"
+# Or choose "havenot[polars]" or "havenot[all]" for both.
+```
+
+Prebuilt wheels are available for 64-bit x86 Windows and Linux (glibc 2.26
+or later). Building from source, including on macOS, requires a C compiler,
+CMake and the OpenSSL 3 development files.
 
 ```python
 from getpass import getpass
@@ -46,10 +52,19 @@ an existing pandas or Polars installation. Omit `key` for ordinary files.
 
 ## R
 
-Once accepted on CRAN, install with `install.packages("havenot")`.
-To build locally on macOS or Linux with R 4.5 or later and tibble installed,
-run `make r-source` and install the source archive from `build/crypto-1/`.
-Windows source installations require the matching Rtools.
+Install from GitHub in R 4.5 or later. The default branch is an R package.
+The original `v0.1.0` tag predates this layout.
+
+```r
+install.packages("remotes")  # once
+remotes::install_github("serband/havenot")
+```
+
+This compiles the package locally. Windows needs the Rtools version matching
+your R installation. On Ubuntu, install `build-essential` and `libssl-dev`
+(OpenSSL 3). On macOS, install the Xcode Command Line Tools and OpenSSL 3
+(e.g. `brew install openssl@3`). The installer handles the R dependency
+`tibble`.
 
 ```r
 library(havenot)
@@ -96,6 +111,6 @@ provenance. The ordinary writer results do not cover encrypted writing.
 
 havenot uses a modified subset of Evan Miller’s ReadStat.
 
-MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE), [ReadStat's licence](vendor/readstat/LICENSE)
-and [OpenSSL's licence](licenses/OpenSSL.txt). Development used AI coding
+MIT. See [LICENSE](LICENSE.md), [NOTICE](inst/NOTICE), [ReadStat's licence](inst/ReadStat-LICENSE)
+and [OpenSSL's licence](inst/OpenSSL-LICENSE). Development used AI coding
 assistants. This project is independent of SAS Institute, ReadStat and haven.

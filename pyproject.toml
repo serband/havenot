@@ -10,7 +10,7 @@ readme = "bindings/python/README.md"
 authors = [{name = "Serban Dragne"}]
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "vendor/readstat/LICENSE", "licenses/OpenSSL.txt", "NOTICE"]
+license-files = ["LICENSE.md", "inst/ReadStat-LICENSE", "inst/OpenSSL-LICENSE", "inst/NOTICE"]
 keywords = ["sas7bdat", "pandas", "polars", "readstat"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -32,9 +32,9 @@ Issues = "https://github.com/serband/havenot/issues"
 minimum-version = "0.11"
 wheel.packages = ["bindings/python/havenot"]
 wheel.py-api = "py3"
-sdist.include = ["/CMakeLists.txt", "/pyproject.toml", "/LICENSE", "/NOTICE", "licenses/OpenSSL.txt",
-  "bindings/python/README.md", "bindings/python/havenot/*.py", "native/batches.c",
-  "native/batches.h", "vendor/readstat/LICENSE", "vendor/readstat/ORIGIN.md",
-  "vendor/readstat/src/**/*.c", "vendor/readstat/src/**/*.h",
-  "tests/installed.py", "tests/fixtures/sample_aes*.sas7bdat"]
+sdist.include = ["/CMakeLists.txt", "/pyproject.toml", "/LICENSE.md", "inst/NOTICE", "inst/OpenSSL-LICENSE",
+  "bindings/python/README.md", "bindings/python/havenot/*.py", "src/batches.c",
+  "src/batches.h", "inst/ReadStat-LICENSE", "vendor/readstat/ORIGIN.md",
+  "src/readstat/**/*.c", "src/readstat/**/*.h",
+  "tests/installed.py", "tests/fixtures/sample_aes.sas7bdat", "tests/fixtures/sample_aes2.sas7bdat"]
 sdist.exclude = ["**"]

@@ -38,4 +38,4 @@ PKG_CPPFLAGS = -Ireadstat -D_FILE_OFFSET_BITS=64 -DHAVE_SAS7BDAT_CRYPTO=${CRYPTO
 PKG_CFLAGS = \$(C_VISIBILITY)
 PKG_LIBS = $libs
 EOF
-cat src/objects.mk >> src/Makevars
+sh tools/objects.sh >> src/Makevars

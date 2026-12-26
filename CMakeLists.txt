@@ -4,10 +4,10 @@ project(havenot LANGUAGES C)
 # A plain C shared object loaded with ctypes. No dependency on libpython.
 set(OPENSSL_USE_STATIC_LIBS TRUE)
 find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto)
-set(core vendor/readstat/src)
+set(core src/readstat)
 file(GLOB common CONFIGURE_DEPENDS "${core}/*.c")
 add_library(_havenot SHARED
-    native/batches.c ${common}
+    src/batches.c ${common}
     ${core}/sas/readstat_sas.c
     ${core}/sas/readstat_sas7bdat_read.c
     ${core}/sas/readstat_sas7bdat_crypto.c

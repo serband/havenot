@@ -1,0 +1,5 @@
+^(?!(DESCRIPTION|NAMESPACE|LICENSE|configure|configure\.win|R|man|inst|src|tests|tools)(/|$)).+
+^tests/(?!(roundtrip\.R|fixtures)(/|$)).+
+^tests/fixtures/(?!sample_aes2?\.sas7bdat$).+
+^src/Makevars(\.win)?$
+^tools/(?!objects\.sh$).+

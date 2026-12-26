@@ -18,7 +18,14 @@ jobs:
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with:
           r-version: release
+          use-public-rspm: true
       - run: make r-source
+      - name: Verify the repository root installs with remotes
+        shell: Rscript {0}
+        run: |
+          install.packages(c("remotes", "tibble"), Ncpus = 2)
+          remotes::install_local(".", upgrade = "never")
+          source("tests/roundtrip.R", chdir = TRUE)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: r-source

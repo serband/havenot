@@ -1,7 +1,7 @@
 CRYPTO ?= 1
 BUILD ?= build/crypto-$(CRYPTO)
-RS := vendor/readstat/src
-CPPFLAGS += -I$(RS) -Inative -DHAVE_SAS7BDAT_CRYPTO=$(CRYPTO)
+RS := src/readstat
+CPPFLAGS += -I$(RS) -Isrc -DHAVE_SAS7BDAT_CRYPTO=$(CRYPTO)
 CFLAGS ?= -O2 -g
 CFLAGS += -std=gnu11 -Wall -Wextra -fPIC -MMD -MP
 ifeq ($(shell uname -s),Darwin)
@@ -16,7 +16,7 @@ endif
 LDLIBS += -lcrypto
 endif
 
-SOURCES := $(wildcard $(RS)/*.c $(RS)/sas/*.c native/*.c)
+SOURCES := $(wildcard $(RS)/*.c $(RS)/sas/*.c src/batches.c src/output.c)
 OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(SOURCES))
 TEST := $(BUILD)/tests/native.o
 
@@ -41,15 +41,17 @@ PYTHON ?= python3
 .PHONY: python r check-python check-r
 python: $(BUILD)/libhavenot.so
 R_LIBRARY := $(abspath $(BUILD)/r-library)
-R_ARCHIVE := $(BUILD)/havenot_$(shell awk '/^Version:/ {print $$2}' bindings/r/DESCRIPTION).tar.gz
-R_INPUTS := NOTICE licenses/OpenSSL.txt $(wildcard bindings/r/* bindings/r/man/* bindings/r/tests/* native/*.[ch] \
-    $(RS)/*.[ch] $(RS)/sas/*.[ch] tests/fixtures/sample_aes*.sas7bdat) vendor/readstat/LICENSE
+R_ARCHIVE := $(BUILD)/havenot_$(shell awk '/^Version:/ {print $$2}' DESCRIPTION).tar.gz
+R_INPUTS := DESCRIPTION LICENSE NAMESPACE configure configure.win .Rbuildignore tools/objects.sh \
+    $(wildcard inst/* R/*.R man/*.Rd src/*.[ch] src/Makevars.win.in $(RS)/*.[ch] $(RS)/sas/*.[ch] \
+    tests/roundtrip.R tests/fixtures/sample_aes*.sas7bdat)
 
 .PHONY: r-source
 r-source: $(R_ARCHIVE)
 
 $(R_ARCHIVE): $(R_INPUTS)
-	sh bindings/r/assemble.sh "$(BUILD)"
+	@mkdir -p "$(BUILD)"
+	cd "$(BUILD)" && R CMD build --no-manual --no-build-vignettes "$(CURDIR)"
 
 r: $(R_ARCHIVE)
 	@mkdir -p "$(R_LIBRARY)"
@@ -69,4 +71,4 @@ check-r: r $(BUILD)/check
 	R_LIBS="$(R_LIBRARY)" Rscript --vanilla tests/reader.R "$$dir" $(CRYPTO) && \
 	R_LIBS="$(R_LIBRARY)" Rscript --vanilla tests/coexist.R "$$dir" && \
 	HN_FIRST=1 R_LIBS="$(R_LIBRARY)" Rscript --vanilla tests/coexist.R "$$dir" && \
-	(cd tests/fixtures && CRYPTO=$(CRYPTO) R_LIBS="$(R_LIBRARY)" Rscript --vanilla ../../bindings/r/tests/roundtrip.R)
+	(cd tests && CRYPTO=$(CRYPTO) R_LIBS="$(R_LIBRARY)" Rscript --vanilla roundtrip.R)
