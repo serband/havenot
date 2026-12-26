@@ -75,14 +75,22 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           python -m build --sdist
+          python ci/check-sdist.py
           docker run --rm -v "$PWD:/io" quay.io/pypa/manylinux_2_28_x86_64 bash /io/ci/linux-wheel.sh
       - if: runner.os == 'Windows'
-        shell: pwsh
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-openssl
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
-          vcpkg install openssl:x64-windows-static-md
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $env:OPENSSL_ROOT_DIR = "$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows-static-md"
-          $env:CMAKE_ARGS = "-DOPENSSL_ROOT_DIR=$env:OPENSSL_ROOT_DIR"
+          set -euo pipefail
+          export OPENSSL_ROOT_DIR="$(cygpath -m /ucrt64)"
+          export CMAKE_ARGS="-DOPENSSL_CRYPTO_LIBRARY=$OPENSSL_ROOT_DIR/lib/libcrypto.a -DOPENSSL_INCLUDE_DIR=$OPENSSL_ROOT_DIR/include"
+          export CC="$(cygpath -m /ucrt64/bin/gcc.exe)"
+          export CMAKE_GENERATOR=Ninja
           python -m build --wheel
       - name: Verify distribution and install the wheel in isolation
         shell: bash

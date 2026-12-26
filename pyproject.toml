@@ -32,7 +32,7 @@ Issues = "https://github.com/serband/havenot/issues"
 minimum-version = "0.11"
 wheel.packages = ["bindings/python/havenot"]
 wheel.py-api = "py3"
-sdist.include = ["CMakeLists.txt", "pyproject.toml", "LICENSE", "NOTICE", "licenses/OpenSSL.txt",
+sdist.include = ["/CMakeLists.txt", "/pyproject.toml", "/LICENSE", "/NOTICE", "licenses/OpenSSL.txt",
   "bindings/python/README.md", "bindings/python/havenot/*.py", "native/batches.c",
   "native/batches.h", "vendor/readstat/LICENSE", "vendor/readstat/ORIGIN.md",
   "vendor/readstat/src/**/*.c", "vendor/readstat/src/**/*.h",
