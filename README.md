@@ -1,0 +1,84 @@
+# havenot
+
+*For those who have SAS files but haven’t got SAS.*
+
+Read a local SAS7BDAT dataset in Python or R with the key you already have.
+There is no SAS runtime, conversion service or plaintext intermediate file.
+This independent project uses a modified subset of Evan Miller's ReadStat.
+
+## Python
+
+After the first PyPI release, install with `python -m pip install "havenot[pandas]"`
+or `python -m pip install "havenot[polars]"`. For a local build use
+`python -m pip install ".[all]"` from the repository root. A local build needs
+a C compiler, CMake and OpenSSL 3 development files.
+
+```python
+from getpass import getpass
+import havenot
+
+key = getpass("Dataset key: ")
+data = havenot.read_sas("visits.sas7bdat", key=key, output="pandas")
+print(data.shape)
+
+# Use a callback to avoid collecting a complete frame
+havenot.read_sas_batches("visits.sas7bdat", lambda batch: print(len(batch)),
+                         key=key, output="polars", batch_rows=32768)
+```
+
+Choose the matching extra for the backend in use. The plain package reuses
+an existing pandas or Polars installation. Omit `key` for ordinary files.
+
+## R
+
+Once accepted on CRAN, install with `install.packages("havenot")`.
+To build locally on macOS or Linux with R 4.5 or later and tibble installed,
+run `make r-source` and install the source archive from `build/crypto-1/`.
+Windows source installations require the matching Rtools.
+
+```r
+library(havenot)
+
+# Supply key from an approved secret store in your session
+visits <- read_sas7bdat("visits.sas7bdat", key = key)
+read_sas7bdat_batches("visits.sas7bdat", function(x) print(nrow(x)), key = key)
+```
+
+These functions coexist with `haven::read_sas()`. The optional R function
+`write_sas7bdat(data, path)` always writes **unencrypted** output to a new file.
+It accepts plain integer, double and character columns. It rejects encryption
+arguments, unsupported classes, ambiguous character values and existing files.
+
+## Compatibility and safety
+
+- Standalone uncompressed, 64-bit little-endian UTF-8 datasets with eight-byte
+  numeric fields. Supports ordinary, AES and AES2 inputs. Additional dataset
+  passwords, metadata-bound libraries and compressed files are unsupported.
+- Dates and times stay numeric. Special numeric missing codes become NA or
+  null with a warning. Labels, formats and missing tags are not preserved in
+  frames. Do not use this release for lossless editing.
+- The native batch buffers hold at most 16 MiB of cells and strings. Parser
+  allocations and returned frames are additional. The encrypted reader scans
+  page headers first. A late error may occur after earlier batches.
+- Use authorised, trusted files. Structural validation cannot establish
+  authenticity. Handle decrypted frames as sensitive data. Never put real keys
+  or private data in scripts, issue reports, tests or command lines.
+
+## Verification
+
+The project includes only invented examples. The two encrypted test files
+use the public example key `Example key 42`. For example, from this checkout
+run `havenot::read_sas7bdat("tests/fixtures/sample_aes2.sas7bdat", key = "Example key 42")`
+in R. Expect 1,100 observations and two columns.
+
+On macOS or Linux, run `make test`, `make check-r` and `make check-python`
+with the development dependencies installed. See the
+[SAS 9.4 comparison results](docs/sas94-ordinary.md) for the four ordinary
+C writer fixtures and [source inventory](vendor/readstat/ORIGIN.md) for
+provenance. The ordinary writer results do not cover encrypted writing.
+
+## Licence and attribution
+
+MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE), [ReadStat's licence](vendor/readstat/LICENSE)
+and [OpenSSL's licence](licenses/OpenSSL.txt). Development used AI coding
+assistants. This project is independent of SAS Institute, ReadStat and haven.

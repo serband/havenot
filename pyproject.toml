@@ -1,0 +1,40 @@
+[build-system]
+requires = ["scikit-build-core>=0.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "havenot"
+version = "0.1.0"
+description = "Read ordinary and AES or AES2 protected SAS7BDAT datasets with a supplied key"
+readme = "bindings/python/README.md"
+authors = [{name = "Serban Dragne"}]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "vendor/readstat/LICENSE", "licenses/OpenSSL.txt", "NOTICE"]
+keywords = ["sas7bdat", "pandas", "polars", "readstat"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=2"]
+polars = ["polars>=1"]
+all = ["pandas>=2", "polars>=1"]
+
+[project.urls]
+Source = "https://github.com/serband/havenot"
+Issues = "https://github.com/serband/havenot/issues"
+
+[tool.scikit-build]
+minimum-version = "0.11"
+wheel.packages = ["bindings/python/havenot"]
+wheel.py-api = "py3"
+sdist.include = ["CMakeLists.txt", "pyproject.toml", "LICENSE", "NOTICE", "licenses/OpenSSL.txt",
+  "bindings/python/README.md", "bindings/python/havenot/*.py", "native/batches.c",
+  "native/batches.h", "vendor/readstat/LICENSE", "vendor/readstat/ORIGIN.md",
+  "vendor/readstat/src/**/*.c", "vendor/readstat/src/**/*.h",
+  "tests/installed.py", "tests/fixtures/sample_aes*.sas7bdat"]
+sdist.exclude = ["**"]

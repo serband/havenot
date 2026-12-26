@@ -1,0 +1,12 @@
+havenot
+Copyright (c) 2026 Serban Dragne. Licensed under MIT.
+
+Includes modified ReadStat sources, copyright (c) 2013-2016 Evan Miller
+(except where otherwise noted), under the included ReadStat MIT licence.
+Source and changes are described in vendor/readstat/ORIGIN.md.
+
+Uses OpenSSL 3, copyright The OpenSSL Project Authors, licensed under
+Apache-2.0. Native binary distributions may include libcrypto. The
+OpenSSL licence text is included. See https://www.openssl.org/.
+
+This is an independent project. SAS is a trademark of SAS Institute Inc.

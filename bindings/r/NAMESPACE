@@ -1,0 +1,4 @@
+useDynLib(havenot, .registration = TRUE, .fixes = "C_")
+export(read_sas7bdat)
+export(read_sas7bdat_batches)
+export(write_sas7bdat)

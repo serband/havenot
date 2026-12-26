@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+prefix=${OPENSSL_PREFIX:-}
+flags=
+libs=
+case "$(uname -s)" in
+    Darwin)
+        libs="-liconv"
+        if [ -z "$prefix" ]; then
+            for dir in /opt/R/arm64 /opt/R/x86_64 /opt/homebrew/opt/openssl@3 /usr/local/opt/openssl@3; do
+                if [ -f "$dir/include/openssl/evp.h" ]; then prefix=$dir; break; fi
+            done
+        fi ;;
+esac
+case "${CRYPTO:-1}" in
+    1)
+        if [ -n "$prefix" ]; then
+            flags="-I\"$prefix/include\""
+            libs="-L\"$prefix/lib\" $libs"
+        elif command -v pkg-config >/dev/null && pkg-config --exists libcrypto; then
+            flags=$(pkg-config --cflags libcrypto)
+            libs="$(pkg-config --libs-only-L libcrypto) $libs"
+        fi
+        if [ "$(uname -s)" = Darwin ]; then
+            if [ ! -f "$prefix/lib/libcrypto.a" ]; then
+                echo "Set OPENSSL_PREFIX to an OpenSSL 3 installation with lib/libcrypto.a" >&2
+                exit 1
+            fi
+            libs="$libs \"$prefix/lib/libcrypto.a\""
+        else
+            libs="$libs -lcrypto"
+        fi ;;
+    0) ;;
+    *) echo 'CRYPTO must be 0 or 1' >&2; exit 1 ;;
+esac
+cat > src/Makevars <<EOF
+PKG_CPPFLAGS = -Ireadstat -D_FILE_OFFSET_BITS=64 -DHAVE_SAS7BDAT_CRYPTO=${CRYPTO:-1} $flags
+PKG_CFLAGS = \$(C_VISIBILITY)
+PKG_LIBS = $libs
+EOF
+cat src/objects.mk >> src/Makevars

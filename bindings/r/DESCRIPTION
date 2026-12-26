@@ -1,0 +1,19 @@
+Package: havenot
+Type: Package
+Title: Read Encrypted 'SAS7BDAT' Files with a Supplied Key
+Version: 0.1.0
+Authors@R: c(
+    person("Serban", "Dragne", email = "sadragne@gmail.com", role = c("aut", "cre", "cph")),
+    person("Evan", "Miller", role = c("ctb", "cph"), comment = "ReadStat"),
+    person("ReadStat contributors", role = "ctb"))
+Description: Read ordinary and encrypted 'SAS7BDAT' datasets into tibbles
+    using a modified version of 'ReadStat'. Supports standalone uncompressed
+    'UTF-8' datasets with 'AES' or 'AES2' protection when the caller supplies
+    the key. Process rows in batches or write ordinary unencrypted datasets
+    from plain data frames.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.5.0)
+Imports: tibble
+SystemRequirements: OpenSSL (>= 3.0), iconv
+NeedsCompilation: yes

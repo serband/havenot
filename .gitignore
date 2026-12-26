@@ -1,0 +1,16 @@
+/build/
+*.o
+*.so
+*.dylib
+.DS_Store
+__pycache__/
+.venv/
+.Rhistory
+.RData
+AGENTS.md
+*.sas7bdat
+!tests/fixtures/sample_aes.sas7bdat
+!tests/fixtures/sample_aes2.sas7bdat
+/dist/
+*.Rcheck/
+docs/implementation-plan.md
