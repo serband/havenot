@@ -1,7 +1,14 @@
 # havenot
 
-Read ordinary SAS7BDAT datasets and AES or AES2 datasets for which you have
-the key. Processing runs locally. No SAS installation is needed.
+*For people who have encrypted SAS files and the key, but haven’t got SAS.*
+
+**havenot reads encrypted `.sas7bdat` files directly into pandas or Polars.**
+Supply the AES or AES2 key and get a DataFrame. Everything runs locally,
+with no SAS installation or temporary plaintext file.
+
+If you’ve searched the `pandas.read_sas()` documentation for “key” three
+times and started wondering whether it’s called “password”, welcome.
+Here it’s `key=`.
 
 ```sh
 python -m pip install "havenot[pandas]"

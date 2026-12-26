@@ -1,10 +1,25 @@
 # havenot
 
-*For those who have SAS files but haven’t got SAS.*
+*For people who have encrypted SAS files and the key, but haven’t got SAS.*
 
-Read a local SAS7BDAT dataset in Python or R with the key you already have.
-There is no SAS runtime, conversion service or plaintext intermediate file.
-This independent project uses a modified subset of Evan Miller's ReadStat.
+**havenot reads encrypted `.sas7bdat` files directly into R and Python.**
+Supply the AES or AES2 key and get an R tibble, a pandas DataFrame or a
+Polars DataFrame. Everything runs locally, with no SAS installation or
+temporary plaintext file. Ordinary, unencrypted files work too.
+
+## Why havenot?
+
+> “Have you tried `haven`?”\
+> “I have.”\
+> “And have you got a data frame?”\
+> “I have not.”
+
+In R you try `haven::read_sas()`. In Python you try `pandas.read_sas()`.
+Eventually you do something drastic and read the documentation.
+
+*Where do I put the key?*
+
+In havenot, it goes in `key=`.
 
 ## Python
 
@@ -78,6 +93,8 @@ C writer fixtures and [source inventory](vendor/readstat/ORIGIN.md) for
 provenance. The ordinary writer results do not cover encrypted writing.
 
 ## Licence and attribution
+
+havenot uses a modified subset of Evan Miller’s ReadStat.
 
 MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE), [ReadStat's licence](vendor/readstat/LICENSE)
 and [OpenSSL's licence](licenses/OpenSSL.txt). Development used AI coding
