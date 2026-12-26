@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+# Windows links against the libraries shipped with Rtools.
+test -f src/Makevars.win

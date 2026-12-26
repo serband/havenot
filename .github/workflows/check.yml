@@ -44,7 +44,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libssl-dev devscripts
       - name: Install dependency
-        run: Rscript -e "install.packages('tibble')"
+        run: Rscript -e "install.packages('tibble', Ncpus = 2)"
       - name: Check installed package and synthetic encrypted fixtures
         shell: bash
         run: |

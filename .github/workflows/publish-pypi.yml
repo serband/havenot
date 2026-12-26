@@ -1,0 +1,51 @@
+name: Publish checked wheels
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Check packages run on the current main commit
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Verify the exact commit, workflow and trigger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e --arg sha "$GITHUB_SHA" '
+            .head_sha == $sha and .head_branch == "main" and
+            .path == ".github/workflows/check.yml" and
+            .event == "push" and .conclusion == "success"'
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          pattern: python-*
+          merge-multiple: true
+          path: dist
+      - name: Require both wheels and the source archive
+        run: |
+          test "$(find dist -type f | wc -l)" = 3
+          test -f dist/havenot-0.1.0-py3-none-win_amd64.whl
+          ls dist/havenot-0.1.0-py3-none-*manylinux_2_28_x86_64*.whl
+          test -f dist/havenot-0.1.0.tar.gz
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

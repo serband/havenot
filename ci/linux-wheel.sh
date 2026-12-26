@@ -1,6 +1,7 @@
 #!/bin/bash
 # Runs in the PyPA manylinux 2.28 x86-64 container.
 set -euo pipefail
+dnf -qy install perl-core
 export PATH="/opt/python/cp312-cp312/bin:$PATH"
 work=$(mktemp -d)
 cd "$work"

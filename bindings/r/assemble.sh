@@ -7,8 +7,8 @@ stage=$(mktemp -d "$out/r-source.XXXXXXXX")
 pkg="$stage/havenot"
 case "$pkg" in /*) ;; *) pkg="$PWD/$pkg" ;; esac
 mkdir -p "$pkg"/R "$pkg"/src/readstat/sas "$pkg"/inst "$pkg"/tests
-cp bindings/r/DESCRIPTION bindings/r/NAMESPACE bindings/r/LICENSE bindings/r/configure "$pkg/"
-chmod +x "$pkg/configure"
+cp bindings/r/DESCRIPTION bindings/r/NAMESPACE bindings/r/LICENSE bindings/r/configure bindings/r/configure.win "$pkg/"
+chmod +x "$pkg/configure" "$pkg/configure.win"
 cp -R bindings/r/man "$pkg/"
 cp bindings/r/havenot.R "$pkg/R/"
 cp bindings/r/bridge.c bindings/r/write.c native/batches.[ch] native/output.[ch] "$pkg/src/"
@@ -27,6 +27,7 @@ cp tests/fixtures/sample_aes.sas7bdat tests/fixtures/sample_aes2.sas7bdat "$pkg/
         printf ' %s.o' "${source%.c}" >> objects.mk
     done
     printf '\n' >> objects.mk
+    cat objects.mk >> Makevars.win
 )
 cd "$out"
 R CMD build --no-manual --no-build-vignettes "$pkg"
